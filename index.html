@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScAN - Sculptors Association of Nigeria</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+
+/* =====================
+   ROOT
+===================== */
+:root{
+  --bg:#0b0b0d;
+  --card:#151518;
+  --text:#f5f2ea;
+  --muted:#b8b8b8;
+  --accent:#d4af37;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:var(--bg);
+color:var(--text);
+}
+
+/* =====================
+   LOADING SCREEN
+===================== */
+.loader{
+position:fixed;
+width:100%;
+height:100vh;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:9999;
+}
+
+.loader h1{
+font-family:'Cinzel';
+color:var(--accent);
+letter-spacing:3px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{opacity:0.3;}
+50%{opacity:1;}
+100%{opacity:0.3;}
+}
+
+/* =====================
+   NAVBAR (GLASS)
+===================== */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 10%;
+background:rgba(10,10,10,0.6);
+backdrop-filter:blur(12px);
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+nav h2{
+font-family:'Cinzel';
+color:var(--accent);
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav a{
+color:var(--text);
+text-decoration:none;
+font-size:14px;
+position:relative;
+transition:0.3s;
+}
+
+nav a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-5px;
+width:0;
+height:2px;
+background:var(--accent);
+transition:0.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+nav.scrolled{
+background:rgba(0,0,0,0.9);
+padding:12px 10%;
+transition:0.3s;
+}
+/* =====================
+   HAMBURGER
+===================== */
+
+.hamburger{
+display:none;
+flex-direction:column;
+gap:5px;
+cursor:pointer;
+z-index:1100;
+}
+
+.hamburger span{
+width:28px;
+height:3px;
+background:var(--text);
+transition:0.4s;
+border-radius:5px;
+}
+
+.hamburger.active span:nth-child(1){
+transform:rotate(45deg) translate(6px,6px);
+}
+
+.hamburger.active span:nth-child(2){
+opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+transform:rotate(-45deg) translate(5px,-5px);
+}
+
+/* =====================
+   HERO
+===================== */
+.hero{
+height:80vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:
+linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.9)),
+url("hero.jpg") center/cover;
+padding:20px;
+}
+
+.hero h1{
+font-family:'Cinzel';
+font-size:3rem;
+animation:floatText 4s ease-in-out infinite;
+}
+
+@keyframes floatText{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-10px);
+}
+}
+.hero p{
+color:var(--muted);
+margin-top:10px;
+}
+.hero{
+position:relative;
+overflow:hidden;
+}
+
+.hero-statue{
+position:absolute;
+right:8%;
+bottom:0;
+}
+
+.hero-statue img{
+height:500px;
+opacity:.85;
+animation:levitate 6s ease-in-out infinite;
+}
+
+@keyframes levitate{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-15px);
+}
+}
+
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 25px;
+background:var(--accent);
+color:#111;
+border-radius:30px;
+text-decoration:none;
+transition:0.4s;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 30px rgba(212,175,55,.35);
+}
+
+/* =====================
+   SECTIONS
+===================== */
+section{
+padding:100px 10%;
+}
+
+/* =====================
+   ABOUT
+===================== */
+.about{
+text-align:center;
+max-width:800px;
+margin:auto;
+}
+
+/* =====================
+   STATS
+===================== */
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.stat{
+background:var(--card);
+padding:25px;
+border-radius:12px;
+text-align:center;
+transition:0.3s;
+}
+
+.stat:hover{
+transform:translateY(-5px);
+}
+
+/* =====================
+   3D CARDS
+===================== */
+.grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+perspective:1000px;
+}
+
+.card{
+height:220px;
+background:#222;
+border-radius:12px;
+transition:transform 0.5s;
+transform-style:preserve-3d;
+}
+
+.card:hover{
+transform:rotateY(12deg) rotateX(8deg) scale(1.05);
+}
+
+/* =====================
+   SLIDER
+===================== */
+.slider{
+display:flex;
+overflow-x:auto;
+gap:15px;
+scroll-snap-type:x mandatory;
+padding-bottom:10px;
+}
+
+.slide{
+min-width:300px;
+height:200px;
+background:#222;
+border-radius:12px;
+scroll-snap-align:start;
+flex-shrink:0;
+}
+
+/* hide scrollbar */
+.slider::-webkit-scrollbar{display:none;}
+
+/* =====================
+   EVENTS
+===================== */
+.events ul{
+max-width:700px;
+margin:auto;
+}
+
+.events li{
+background:var(--card);
+padding:15px;
+margin-bottom:10px;
+border-left:3px solid var(--accent);
+}
+
+/* =====================
+   FOOTER
+===================== */
+footer{
+text-align:center;
+padding:50px;
+border-top:1px solid rgba(255,255,255,0.05);
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media(max-width:1024px){
+
+.stats{
+grid-template-columns:repeat(2,1fr);
+}
+
+.grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.hamburger{
+display:flex;
+}
+
+nav ul{
+position:fixed;
+top:0;
+right:-100%;
+width:280px;
+height:100vh;
+background:#111;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:25px;
+transition:0.5s ease;
+box-shadow:-5px 0 20px rgba(0,0,0,0.5);
+}
+
+nav ul.active{
+right:0;
+}
+
+nav ul li{
+opacity:0;
+transform:translateX(30px);
+transition:0.4s;
+}
+
+nav ul.active li{
+opacity:1;
+transform:translateX(0);
+}
+}
+
+@media(max-width:768px){
+.stats{grid-template-columns:1fr;}
+.grid{grid-template-columns:1fr;}
+.hero h1{font-size:2rem;}
+}
+.floating-sculptures{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+}
+
+.sculpt{
+    position:absolute;
+    opacity:.08;
+    filter:grayscale(100%);
+}
+
+.sculpture1{
+    width:220px;
+    top:10%;
+    left:5%;
+    animation:float1 12s ease-in-out infinite;
+}
+
+.sculpture2{
+    width:180px;
+    top:50%;
+    right:8%;
+    animation:float2 16s ease-in-out infinite;
+}
+
+.sculpture3{
+    width:250px;
+    bottom:10%;
+    left:35%;
+    animation:float3 14s ease-in-out infinite;
+}
+
+@keyframes float1{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-30px);}
+}
+
+@keyframes float2{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(40px);}
+}
+
+@keyframes float3{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-25px);}
+}
+.secondary{
+background:transparent;
+border:1px solid var(--accent);
+color:var(--accent);
+margin-left:10px;
+}
+.cursor-glow{
+position:fixed;
+width:200px;
+height:200px;
+background:radial-gradient(
+circle,
+rgba(212,175,55,.15),
+transparent
+);
+border-radius:50%;
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:1;
+}
+</style>
+</head>
+
+<body>
+   <div class="cursor-glow"></div>
+
+   <div class="floating-sculptures">
+    <img src="images/nok-head.png" class="sculpt sculpture1">
+    <img src="images/benin-mask.png" class="sculpt sculpture2">
+    <img src="images/yoruba-carving.png" class="sculpt sculpture3">
+</div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <h1>ScAN</h1>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <h2>ScAN</h2>
+  <div class="hamburger" id="hamburger">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+ <ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="membership.html">Membership</a></li>
+  <li><a href="exhibitions.html">Exhibitions</a></li>
+  <li><a href="gallery.html">Gallery</a></li>
+  <li><a href="events.html">Events</a></li>
+  <li><a href="news.html">News</a></li>
+  <li><a href="competition.html">Competition</a></li>
+  <li><a href="resources.html">Resources</a></li>
+  <li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" data-aos="fade-up">
+   <div class="hero-statue">
+    <img src="images/hero-sculpture.png">
+</div>
+  <div>
+    <!-- <h1>Promoting Excellence in Nigerian Sculpture</h1>
+    <p>Art • Culture • Heritage • Innovation</p>
+    <a class="btn" href="#">Become a Member</a> -->
+    <h1>
+Celebrating Nigeria's Sculptural Heritage
+</h1>
+
+<p>
+Connecting Artists, Preserving Culture,
+and Shaping the Future of Sculpture.
+</p>
+
+<a class="btn" href="membership.html">
+Join ScAN
+</a>
+
+<a class="btn secondary" href="gallery.html">
+Explore Gallery
+</a>
+  </div>
+  
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>ScAN - Sculptors Association of Nigeria</p>
+</footer>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+AOS.init({
+duration:1000,
+once:true
+});
+
+/* Loader */
+window.addEventListener("load", ()=>{
+document.getElementById("loader").style.opacity="0";
+
+setTimeout(()=>{
+document.getElementById("loader").style.display="none";
+},500);
+});
+
+/* Hamburger Menu */
+const hamburger=document.getElementById("hamburger");
+const menu=document.querySelector("nav ul");
+
+hamburger.addEventListener("click",()=>{
+hamburger.classList.toggle("active");
+menu.classList.toggle("active");
+});
+
+/* Navbar Scroll Effect */
+window.addEventListener("scroll",()=>{
+const nav=document.querySelector("nav");
+
+if(window.scrollY > 50){
+nav.classList.add("scrolled");
+}else{
+nav.classList.remove("scrolled");
+}
+});
+const counters=document.querySelectorAll('.counter');
+
+counters.forEach(counter=>{
+
+const update=()=>{
+
+const target=+counter.getAttribute('data-target');
+const count=+counter.innerText;
+
+const inc=target/100;
+
+if(count<target){
+
+counter.innerText=Math.ceil(count+inc);
+
+setTimeout(update,20);
+
+}else{
+
+counter.innerText=target;
+
+}
+
+};
+
+update();
+
+});
+const glow=document.querySelector(".cursor-glow");
+
+document.addEventListener("mousemove",(e)=>{
+
+glow.style.left=e.clientX+"px";
+
+glow.style.top=e.clientY+"px";
+
+});
+</script>
+
+</body>
+</html>

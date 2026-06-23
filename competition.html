@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Young Sculptors Competition | ScAN</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= ROOT ================= */
+:root{
+--bg:#0b0b0d;
+--card:#151518;
+--text:#f5f2ea;
+--muted:#b8b8b8;
+--accent:#d4af37;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+/* ================= NAV ================= */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 10%;
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(12px);
+z-index:1000;
+}
+
+nav h2{
+font-family:'Cinzel';
+color:var(--accent);
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav a{
+color:var(--text);
+text-decoration:none;
+}
+
+.hamburger{
+display:none;
+flex-direction:column;
+gap:5px;
+cursor:pointer;
+}
+
+.hamburger span{
+width:28px;
+height:3px;
+background:#fff;
+border-radius:5px;
+}
+
+/* ================= HERO ================= */
+.hero{
+height:65vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:
+linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.95)),
+url("images/competition.jpg") center/cover;
+padding:20px;
+}
+
+.hero h1{
+font-family:'Cinzel';
+font-size:3rem;
+color:var(--accent);
+}
+
+.hero p{
+color:var(--muted);
+margin-top:10px;
+}
+
+/* ================= SECTIONS ================= */
+section{
+padding:80px 10%;
+}
+
+.section-title{
+text-align:center;
+font-family:'Cinzel';
+color:var(--accent);
+margin-bottom:30px;
+font-size:2rem;
+}
+
+/* ================= GRID CARDS ================= */
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.card{
+background:var(--card);
+padding:25px;
+border-radius:15px;
+border:1px solid rgba(212,175,55,.15);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h3{
+font-family:'Cinzel';
+color:var(--accent);
+margin-bottom:10px;
+}
+
+.card p{
+color:var(--muted);
+line-height:1.6;
+}
+
+/* ================= WINNERS ================= */
+.winners{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.winner-card{
+background:var(--card);
+padding:20px;
+border-radius:15px;
+text-align:center;
+border-left:4px solid var(--accent);
+}
+
+.winner-card h4{
+color:var(--accent);
+margin-bottom:5px;
+}
+
+/* ================= FORM ================= */
+form{
+max-width:700px;
+margin:auto;
+display:grid;
+gap:15px;
+}
+
+input,select,textarea{
+padding:12px;
+border:none;
+border-radius:8px;
+background:#1b1b1f;
+color:#fff;
+outline:none;
+}
+
+button{
+padding:14px;
+background:var(--accent);
+color:#111;
+border:none;
+border-radius:30px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* ================= FOOTER ================= */
+footer{
+text-align:center;
+padding:40px;
+border-top:1px solid rgba(255,255,255,.05);
+color:var(--muted);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:1024px){
+.grid,
+.winners{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:768px){
+
+.grid,
+.winners{
+grid-template-columns:1fr;
+}
+
+nav ul{
+position:fixed;
+top:0;
+right:-100%;
+width:260px;
+height:100vh;
+background:#0b0b0d;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+transition:.4s;
+}
+
+nav ul.active{right:0;}
+
+.hamburger{display:flex;}
+
+.hero h1{font-size:2rem;}
+
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<h2>ScAN</h2>
+
+<div class="hamburger" id="hamburger">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<ul id="menu">
+<li><a href="index.html">Home</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="membership.html">Membership</a></li>
+  <li><a href="exhibitions.html">Exhibitions</a></li>
+  <li><a href="gallery.html">Gallery</a></li>
+  <li><a href="events.html">Events</a></li>
+  <li><a href="news.html">News</a></li>
+  <li><a href="competition.html">Competition</a></li>
+  <li><a href="resources.html">Resources</a></li>
+  <li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<div>
+<h1>Young Sculptors Competition 2026</h1>
+<p>Discover and celebrate the next generation of Nigerian sculptors</p>
+</div>
+</section>
+
+<!-- COMPETITION DETAILS -->
+<section>
+
+<h2 class="section-title">Competition Details</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Overview</h3>
+<p>National competition for young sculptors across Nigeria to showcase creativity and innovation.</p>
+</div>
+
+<div class="card">
+<h3>Theme</h3>
+<p>“Heritage Meets Innovation” — exploring Nigerian identity through modern sculpture.</p>
+</div>
+
+<div class="card">
+<h3>Deadline</h3>
+<p>Submission closes: 30 September 2026</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ELIGIBILITY -->
+<section>
+
+<h2 class="section-title">Eligibility</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Age Requirement</h3>
+<p>Open to artists aged 18–35 years.</p>
+</div>
+
+<div class="card">
+<h3>Nationality</h3>
+<p>Must be a Nigerian citizen or resident.</p>
+</div>
+
+<div class="card">
+<h3>Experience</h3>
+<p>Open to students, emerging and independent sculptors.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- AWARDS -->
+<section>
+
+<h2 class="section-title">Awards</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>1st Prize</h3>
+<p>₦1,000,000 + National Exhibition Feature</p>
+</div>
+
+<div class="card">
+<h3>2nd Prize</h3>
+<p>₦500,000 + Certificate of Excellence</p>
+</div>
+
+<div class="card">
+<h3>3rd Prize</h3>
+<p>₦250,000 + ScAN Recognition Award</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PREVIOUS WINNERS -->
+<section>
+
+<h2 class="section-title">Previous Winners</h2>
+
+<div class="winners">
+
+<div class="winner-card">
+<h4>2025 Winner</h4>
+<p>Chinedu Okafor</p>
+</div>
+
+<div class="winner-card">
+<h4>2024 Winner</h4>
+<p>Amina Bello</p>
+</div>
+
+<div class="winner-card">
+<h4>2023 Winner</h4>
+<p>Tunde Martins</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ENTRY FORM -->
+<section>
+
+<h2 class="section-title">Submit Your Entry</h2>
+
+<form>
+
+<input type="text" placeholder="Full Name">
+<input type="email" placeholder="Email">
+<input type="tel" placeholder="Phone Number">
+
+<select>
+<option>Select Category</option>
+<option>Wood Sculpture</option>
+<option>Metal Sculpture</option>
+<option>Stone Sculpture</option>
+<option>Clay Sculpture</option>
+<option>Mixed Media</option>
+</select>
+
+<textarea placeholder="Describe your artwork"></textarea>
+
+<input type="file">
+
+<button type="submit">Submit Entry</button>
+
+</form>
+
+</section>
+
+<footer>
+<p>© 2026 ScAN - Sculptors Association of Nigeria</p>
+</footer>
+<script>
+
+const hamburger=document.getElementById("hamburger");
+const menu=document.getElementById("menu");
+
+hamburger.addEventListener("click",()=>{
+hamburger.classList.toggle("active");
+menu.classList.toggle("active");
+});
+
+</script>
+
+</body>
+</html>

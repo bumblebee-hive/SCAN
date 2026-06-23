@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About ScAN</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+
+/* =====================
+   ROOT
+===================== */
+:root{
+  --bg:#0b0b0d;
+  --card:#151518;
+  --text:#f5f2ea;
+  --muted:#b8b8b8;
+  --accent:#d4af37;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Poppins',sans-serif;
+background:var(--bg);
+color:var(--text);
+scroll-behavior:smooth;
+}
+
+/* =====================
+   NAVBAR
+===================== */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 10%;
+background:rgba(10,10,10,0.6);
+backdrop-filter:blur(12px);
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+nav h2{
+font-family:'Cinzel';
+color:var(--accent);
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav a{
+color:var(--text);
+text-decoration:none;
+font-size:14px;
+position:relative;
+transition:0.3s;
+}
+
+nav a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-5px;
+width:0;
+height:2px;
+background:var(--accent);
+transition:0.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+/* =====================
+   HAMBURGER
+===================== */
+.hamburger{
+display:none;
+flex-direction:column;
+gap:5px;
+cursor:pointer;
+z-index:1100;
+}
+
+.hamburger span{
+width:28px;
+height:3px;
+background:var(--text);
+transition:0.4s;
+border-radius:5px;
+}
+
+.hamburger.active span:nth-child(1){
+transform:rotate(45deg) translate(6px,6px);
+}
+
+.hamburger.active span:nth-child(2){
+opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+transform:rotate(-45deg) translate(5px,-5px);
+}
+
+/* =====================
+   HERO
+===================== */
+.hero{
+height:60vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.9)),
+url("about.jpg") center/cover;
+padding-top:80px;
+}
+
+.hero h1{
+font-family:'Cinzel';
+font-size:3rem;
+animation:floatText 4s ease-in-out infinite;
+}
+
+@keyframes floatText{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+/* =====================
+   SECTIONS
+===================== */
+section{
+padding:80px 10%;
+}
+
+/* TIMELINE */
+.timeline{
+max-width:800px;
+margin:auto;
+}
+
+.timeline-item{
+background:var(--card);
+padding:20px;
+margin:20px 0;
+border-left:3px solid var(--accent);
+transition:0.3s;
+}
+
+.timeline-item:hover{
+transform:translateX(5px);
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.card{
+background:var(--card);
+padding:20px;
+border-radius:10px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* VALUES */
+.values{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+}
+
+.value{
+background:var(--card);
+padding:15px;
+text-align:center;
+border-radius:10px;
+transition:0.3s;
+}
+
+.value:hover{
+transform:scale(1.05);
+background:#1d1d22;
+}
+
+/* LEADERSHIP */
+.leadership{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.leader{
+background:var(--card);
+padding:20px;
+text-align:center;
+border-radius:10px;
+transition:0.3s;
+}
+
+.leader:hover{
+transform:translateY(-5px);
+}
+
+/* STRUCTURE */
+.structure{
+text-align:center;
+line-height:2;
+font-family:monospace;
+background:var(--card);
+padding:30px;
+border-radius:10px;
+max-width:600px;
+margin:auto;
+}
+
+/* FOOTER SPACE FIX */
+footer{
+text-align:center;
+padding:50px;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media(max-width:1024px){
+
+.hamburger{display:flex;}
+
+nav ul{
+position:fixed;
+top:0;
+right:-100%;
+width:280px;
+height:100vh;
+background:#111;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:25px;
+transition:0.5s ease;
+}
+
+nav ul.active{
+right:0;
+}
+
+.stats,.grid{
+grid-template-columns:1fr;
+}
+
+.values{
+grid-template-columns:repeat(2,1fr);
+}
+
+.leadership{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:2rem;
+}
+}
+
+@media(max-width:600px){
+.values{
+grid-template-columns:1fr;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h2>ScAN</h2>
+
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <ul id="menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="membership.html">Membership</a></li>
+    <li><a href="exhibitions.html">Exhibitions</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="competition.html">Competition</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div data-aos="fade-up">
+    <h1>About ScAN</h1>
+    <p>Shaping the Future of Nigerian Sculpture Since 2018</p>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+<h2 data-aos="fade-right">Organization History</h2>
+
+<div class="timeline">
+<div class="timeline-item" data-aos="fade-up">2018 — Association Founded</div>
+<div class="timeline-item" data-aos="fade-up">2019 — First National Conference</div>
+<div class="timeline-item" data-aos="fade-up">2020 — Online Workshops</div>
+<div class="timeline-item" data-aos="fade-up">2021 — Expansion of Chapters</div>
+<div class="timeline-item" data-aos="fade-up">2022 — National Exhibitions</div>
+<div class="timeline-item" data-aos="fade-up">2023 — International Partnerships</div>
+<div class="timeline-item" data-aos="fade-up">2024 — Youth Development Program</div>
+<div class="timeline-item" data-aos="fade-up">2025 — National Archive Initiative</div>
+<div class="timeline-item" data-aos="fade-up">2026 — Continued Growth</div>
+</div>
+</section>
+
+<!-- VISION MISSION -->
+<section class="grid">
+
+<div class="card" data-aos="fade-up">
+<h2>Vision</h2>
+<p>To advance sculpture as a vital cultural, educational and economic force in Nigeria.</p>
+</div>
+
+<div class="card" data-aos="fade-up">
+<h2>Mission</h2>
+<p>To promote excellence through education, exhibitions, research, collaboration and advocacy.</p>
+</div>
+
+</section>
+
+<!-- CORE VALUES -->
+<section>
+<h2 data-aos="fade-right">Core Values</h2>
+
+<div class="values">
+<div class="value">Excellence</div>
+<div class="value">Creativity</div>
+<div class="value">Integrity</div>
+<div class="value">Innovation</div>
+<div class="value">Professionalism</div>
+<div class="value">Collaboration</div>
+<div class="value">Culture</div>
+<div class="value">Heritage</div>
+</div>
+</section>
+
+<!-- LEADERSHIP -->
+<section>
+<h2 data-aos="fade-right">Leadership</h2>
+
+<div class="leadership">
+<div class="leader">President</div>
+<div class="leader">Vice President</div>
+<div class="leader">Secretary General</div>
+</div>
+</section>
+
+<!-- STRUCTURE -->
+<section>
+<h2 data-aos="fade-right">Organizational Structure</h2>
+
+<div class="structure">
+Board of Trustees → President → Executive Council → State Chapters → Members
+</div>
+</section>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+AOS.init({ duration:1000, once:true });
+
+const hamburger = document.getElementById("hamburger");
+const menu = document.getElementById("menu");
+
+hamburger.addEventListener("click", () => {
+  hamburger.classList.toggle("active");
+  menu.classList.toggle("active");
+});
+</script>
+
+</body>
+</html>

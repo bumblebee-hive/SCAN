@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gallery | ScAN</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= ROOT ================= */
+:root{
+--bg:#0b0b0d;
+--card:#151518;
+--text:#f5f2ea;
+--muted:#b8b8b8;
+--accent:#d4af37;
+}
+
+/* ================= RESET ================= */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+/* ================= NAV ================= */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 10%;
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(12px);
+z-index:1000;
+}
+
+nav h2{
+font-family:'Cinzel';
+color:var(--accent);
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav a{
+color:var(--text);
+text-decoration:none;
+}
+
+/* ================= HERO ================= */
+.hero{
+height:70vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:
+linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.9)),
+url("images/gallery-hero.jpg") center/cover;
+padding:20px;
+}
+
+.hero h1{
+font-family:'Cinzel';
+font-size:3rem;
+color:var(--accent);
+}
+
+.hero p{
+color:var(--muted);
+margin-top:10px;
+}
+
+/* ================= FILTERS ================= */
+.filters{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+padding:50px 10%;
+}
+
+.filter-btn{
+padding:10px 18px;
+border:1px solid var(--accent);
+background:transparent;
+color:var(--text);
+cursor:pointer;
+border-radius:20px;
+transition:.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover{
+background:var(--accent);
+color:#111;
+}
+
+/* ================= GALLERY GRID ================= */
+.gallery{
+columns:4 250px;
+column-gap:20px;
+padding:0 10% 100px;
+}
+
+.item{
+margin-bottom:20px;
+position:relative;
+cursor:pointer;
+break-inside:avoid;
+}
+
+.item img{
+width:100%;
+border-radius:15px;
+transition:.4s;
+}
+
+.item:hover img{
+transform:scale(1.05);
+}
+
+.overlay{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+padding:15px;
+background:linear-gradient(transparent,rgba(0,0,0,.9));
+opacity:0;
+transition:.4s;
+border-radius:15px;
+}
+
+.item:hover .overlay{
+opacity:1;
+}
+
+/* ================= LIGHTBOX ================= */
+.lightbox{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.95);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:9999;
+}
+
+.lightbox img{
+max-width:90%;
+max-height:80%;
+border-radius:10px;
+}
+
+.close{
+position:absolute;
+top:20px;
+right:30px;
+font-size:2rem;
+cursor:pointer;
+color:white;
+}
+
+/* ================= FEATURED ARTIST ================= */
+.featured{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+padding:100px 10%;
+align-items:center;
+}
+
+.featured img{
+width:100%;
+border-radius:20px;
+}
+
+.featured h2{
+font-family:'Cinzel';
+color:var(--accent);
+margin-bottom:10px;
+}
+
+.featured p{
+color:var(--muted);
+line-height:1.8;
+}
+
+/* ================= FOOTER ================= */
+footer{
+text-align:center;
+padding:50px;
+border-top:1px solid rgba(255,255,255,.05);
+}
+
+/* ================= RESPONSIVE ================= */
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 1024px){
+
+nav{
+padding:15px 5%;
+}
+
+.gallery{
+columns:2 220px;
+padding:0 5% 80px;
+}
+
+.featured{
+grid-template-columns:1fr;
+gap:30px;
+}
+
+.hero h1{
+font-size:2.5rem;
+}
+
+.filters{
+padding:40px 5%;
+}
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px){
+
+nav ul{
+position:fixed;
+top:0;
+right:-100%;
+width:260px;
+height:100vh;
+background:#0b0b0d;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:25px;
+transition:.4s;
+z-index:999;
+}
+
+nav ul.active{
+right:0;
+}
+
+.hamburger{
+display:none;
+flex-direction:column;
+gap:5px;
+cursor:pointer;
+z-index:1100;
+}
+
+.hamburger span{
+width:28px;
+height:3px;
+background:#fff;
+border-radius:5px;
+transition:.3s;
+}
+
+.hamburger.active span:nth-child(1){
+transform:rotate(45deg) translate(6px,6px);
+}
+
+.hamburger.active span:nth-child(2){
+opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+transform:rotate(-45deg) translate(5px,-5px);
+}
+
+.hero{
+height:60vh;
+padding:20px;
+}
+
+.hero h1{
+font-size:2rem;
+}
+
+.hero p{
+font-size:.9rem;
+}
+
+.filters{
+flex-direction:column;
+align-items:center;
+gap:10px;
+}
+
+.filter-btn{
+width:80%;
+text-align:center;
+}
+
+.gallery{
+columns:1;
+padding:0 5% 60px;
+}
+
+.featured{
+padding:60px 5%;
+}
+
+.featured h2{
+font-size:1.6rem;
+}
+
+}
+
+@media(max-width:768px){
+
+nav ul{
+position:fixed;
+top:0;
+right:-100%;
+width:260px;
+height:100vh;
+background:#0b0b0d;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:25px;
+transition:.4s;
+z-index:999;
+}
+
+nav ul.active{
+right:0;
+}
+
+.hamburger{
+display:flex;
+}
+
+}
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media (max-width: 480px){
+
+.hero h1{
+font-size:1.6rem;
+}
+
+.hero p{
+font-size:.85rem;
+}
+
+nav h2{
+font-size:1.3rem;
+}
+
+.filter-btn{
+padding:8px 12px;
+font-size:.85rem;
+}
+
+.gallery{
+padding:0 5% 40px;
+}
+
+.featured p{
+font-size:.9rem;
+}
+
+}
+
+
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>ScAN</h2>
+
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <ul id="navMenu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="membership.html">Membership</a></li>
+    <li><a href="exhibitions.html">Exhibitions</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="competition.html">Competition</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+<div>
+<h1>ScAN Gallery</h1>
+<p>Exploring Nigerian Sculpture Across Materials & Forms</p>
+</div>
+</section>
+
+<!-- FILTER BUTTONS -->
+<div class="filters">
+<button class="filter-btn active" data-filter="all">All</button>
+<button class="filter-btn" data-filter="wood">Wood</button>
+<button class="filter-btn" data-filter="metal">Metal</button>
+<button class="filter-btn" data-filter="stone">Stone</button>
+<button class="filter-btn" data-filter="clay">Clay</button>
+<button class="filter-btn" data-filter="mixed">Mixed Media</button>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery">
+
+<div class="item wood">
+<img src="images/wood1.jpg">
+<div class="overlay"><p>Wood Sculpture</p></div>
+</div>
+
+<div class="item metal">
+<img src="images/metal1.jpg">
+<div class="overlay"><p>Metal Sculpture</p></div>
+</div>
+
+<div class="item stone">
+<img src="images/stone1.jpg">
+<div class="overlay"><p>Stone Sculpture</p></div>
+</div>
+
+<div class="item clay">
+<img src="images/clay1.jpg">
+<div class="overlay"><p>Clay Sculpture</p></div>
+</div>
+
+<div class="item mixed">
+<img src="images/mixed1.jpg">
+<div class="overlay"><p>Mixed Media</p></div>
+</div>
+
+</div>
+
+---
+
+## FEATURED ARTIST
+
+<section class="featured">
+
+<img src="images/artist.jpg">
+
+<div>
+<h2>Artist of the Month</h2>
+<p>
+Celebrating outstanding contribution to Nigerian sculpture,
+this featured artist represents innovation, heritage,
+and mastery of form.
+</p>
+</div>
+
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+<span class="close">&times;</span>
+<img id="lightboxImg">
+</div>
+<script>
+
+// FILTER SYSTEM
+const buttons = document.querySelectorAll(".filter-btn");
+const items = document.querySelectorAll(".item");
+
+buttons.forEach(btn=>{
+btn.addEventListener("click", ()=>{
+
+document.querySelector(".active").classList.remove("active");
+btn.classList.add("active");
+
+const filter = btn.getAttribute("data-filter");
+
+items.forEach(item=>{
+if(filter === "all" || item.classList.contains(filter)){
+item.style.display = "block";
+}else{
+item.style.display = "none";
+}
+});
+
+});
+});
+
+// LIGHTBOX
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+
+document.querySelectorAll(".item img").forEach(img=>{
+img.addEventListener("click", ()=>{
+lightbox.style.display = "flex";
+lightboxImg.src = img.src;
+});
+});
+
+document.querySelector(".close").addEventListener("click", ()=>{
+lightbox.style.display = "none";
+});
+
+lightbox.addEventListener("click", (e)=>{
+if(e.target === lightbox){
+lightbox.style.display = "none";
+}
+});
+
+const hamburger = document.getElementById("hamburger");
+const navMenu = document.getElementById("navMenu");
+
+hamburger.addEventListener("click", () => {
+  hamburger.classList.toggle("active");
+  navMenu.classList.toggle("active");
+});
+
+
+</script>
+
+</body>
+</html>

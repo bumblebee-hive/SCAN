@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Resources | ScAN</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= ROOT ================= */
+:root{
+--bg:#0b0b0d;
+--card:#151518;
+--text:#f5f2ea;
+--muted:#b8b8b8;
+--accent:#d4af37;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+/* ================= NAV ================= */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 10%;
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(12px);
+z-index:1000;
+}
+
+nav h2{
+font-family:'Cinzel';
+color:var(--accent);
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav a{
+color:var(--text);
+text-decoration:none;
+}
+
+.hamburger{
+display:none;
+flex-direction:column;
+gap:5px;
+cursor:pointer;
+}
+
+.hamburger span{
+width:28px;
+height:3px;
+background:#fff;
+border-radius:5px;
+}
+
+/* ================= HERO ================= */
+.hero{
+height:60vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:
+linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.95)),
+url("images/resources.jpg") center/cover;
+padding:20px;
+}
+
+.hero h1{
+font-family:'Cinzel';
+font-size:3rem;
+color:var(--accent);
+}
+
+.hero p{
+color:var(--muted);
+margin-top:10px;
+}
+
+/* ================= SECTION ================= */
+section{
+padding:80px 10%;
+}
+
+.section-title{
+text-align:center;
+font-family:'Cinzel';
+color:var(--accent);
+margin-bottom:30px;
+font-size:2rem;
+}
+
+/* ================= RESOURCE GRID ================= */
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.card{
+background:var(--card);
+padding:25px;
+border-radius:15px;
+border:1px solid rgba(212,175,55,.15);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h3{
+font-family:'Cinzel';
+color:var(--accent);
+margin-bottom:10px;
+}
+
+.card p{
+color:var(--muted);
+line-height:1.6;
+}
+
+/* ================= VIDEO SECTION ================= */
+.video-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.video{
+background:var(--card);
+border-radius:15px;
+overflow:hidden;
+border:1px solid rgba(212,175,55,.15);
+}
+
+.video iframe{
+width:100%;
+height:250px;
+border:none;
+}
+
+/* ================= FILTERS ================= */
+.filters{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:40px;
+}
+
+.filter{
+padding:10px 18px;
+border:1px solid var(--accent);
+border-radius:20px;
+cursor:pointer;
+transition:.3s;
+background:transparent;
+color:var(--text);
+}
+
+.filter.active,
+.filter:hover{
+background:var(--accent);
+color:#111;
+}
+
+/* ================= FOOTER ================= */
+footer{
+text-align:center;
+padding:40px;
+border-top:1px solid rgba(255,255,255,.05);
+color:var(--muted);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:1024px){
+.grid{grid-template-columns:repeat(2,1fr);}
+.video-grid{grid-template-columns:1fr;}
+}
+
+@media(max-width:768px){
+
+.grid{grid-template-columns:1fr;}
+
+nav ul{
+position:fixed;
+top:0;
+right:-100%;
+width:260px;
+height:100vh;
+background:#0b0b0d;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+transition:.4s;
+}
+
+nav ul.active{right:0;}
+
+.hamburger{display:flex;}
+
+.hero h1{font-size:2rem;}
+
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<h2>ScAN</h2>
+
+<div class="hamburger" id="hamburger">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<ul id="menu">
+<li><a href="index.html">Home</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="membership.html">Membership</a></li>
+  <li><a href="exhibitions.html">Exhibitions</a></li>
+  <li><a href="gallery.html">Gallery</a></li>
+  <li><a href="events.html">Events</a></li>
+  <li><a href="news.html">News</a></li>
+  <li><a href="competition.html">Competition</a></li>
+  <li><a href="resources.html">Resources</a></li>
+  <li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<div>
+<h1>Learning Hub</h1>
+<p>Master sculpture techniques, materials, and professional methods</p>
+</div>
+</section>
+
+<!-- FILTERS -->
+<section>
+
+<div class="filters">
+<button class="filter active">All</button>
+<button class="filter">Techniques</button>
+<button class="filter">Materials</button>
+<button class="filter">Installation</button>
+<button class="filter">Public Art</button>
+<button class="filter">Member Resources</button>
+</div>
+
+</section>
+
+<!-- RESOURCE GRID -->
+<section>
+
+<h2 class="section-title">Sculpture Knowledge Base</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Sculpture Techniques</h3>
+<p>Learn carving, modeling, casting, and assembling techniques used by professional sculptors.</p>
+</div>
+
+<div class="card">
+<h3>Material Science</h3>
+<p>Understand wood, bronze, clay, stone, and modern composite materials.</p>
+</div>
+
+<div class="card">
+<h3>Public Art</h3>
+<p>How to design and install large-scale sculptures in public spaces.</p>
+</div>
+
+<div class="card">
+<h3>Installation Methods</h3>
+<p>Structural safety, mounting systems, and outdoor installation techniques.</p>
+</div>
+
+<div class="card">
+<h3>Member Resources</h3>
+<p>Exclusive guides, documents, and professional toolkits for ScAN members.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- VIDEO TUTORIALS -->
+<section>
+
+<h2 class="section-title">Video Tutorials</h2>
+
+<div class="video-grid">
+
+<div class="video">
+<iframe src="https://www.youtube.com/embed/ScULPTURE1"></iframe>
+</div>
+
+<div class="video">
+<iframe src="https://www.youtube.com/embed/ScULPTURE2"></iframe>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 ScAN - Sculptors Association of Nigeria</p>
+</footer>
+<script>
+
+const hamburger=document.getElementById("hamburger");
+const menu=document.getElementById("menu");
+
+hamburger.addEventListener("click",()=>{
+hamburger.classList.toggle("active");
+menu.classList.toggle("active");
+});
+
+// FILTER UI (visual only for now)
+const filters=document.querySelectorAll(".filter");
+
+filters.forEach(f=>{
+f.addEventListener("click",()=>{
+
+document.querySelector(".filter.active").classList.remove("active");
+f.classList.add("active");
+
+});
+});
+
+</script>
+
+</body>
+</html>

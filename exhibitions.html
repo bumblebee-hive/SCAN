@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Exhibitions | ScAN - Sculptors Association of Nigeria</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+
+/* ====================================
+   ROOT VARIABLES
+==================================== */
+
+:root{
+--bg:#0b0b0d;
+--card:#151518;
+--card2:#1c1c20;
+--text:#f5f2ea;
+--muted:#b8b8b8;
+--accent:#d4af37;
+--accent-light:#f2d675;
+}
+
+/* ====================================
+   RESET
+==================================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+/* ====================================
+   FLOATING SCULPTURES
+==================================== */
+
+.floating-sculptures{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:0;
+overflow:hidden;
+}
+
+.sculpt{
+position:absolute;
+opacity:.05;
+filter:grayscale(100%);
+}
+
+.s1{
+width:250px;
+top:10%;
+left:3%;
+animation:float1 12s infinite ease-in-out;
+}
+
+.s2{
+width:200px;
+top:50%;
+right:5%;
+animation:float2 14s infinite ease-in-out;
+}
+
+.s3{
+width:280px;
+bottom:10%;
+left:40%;
+animation:float3 16s infinite ease-in-out;
+}
+
+@keyframes float1{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-30px);}
+}
+
+@keyframes float2{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(40px);}
+}
+
+@keyframes float3{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-25px);}
+}
+
+/* ====================================
+   LOADER
+==================================== */
+
+.loader{
+position:fixed;
+width:100%;
+height:100vh;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:99999;
+}
+
+.loader h1{
+font-family:'Cinzel';
+font-size:3rem;
+letter-spacing:4px;
+color:var(--accent);
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{opacity:.3;}
+50%{opacity:1;}
+100%{opacity:.3;}
+}
+
+/* ====================================
+   NAVBAR
+==================================== */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 10%;
+background:rgba(0,0,0,.5);
+backdrop-filter:blur(12px);
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,.05);
+transition:.4s;
+}
+
+nav.scrolled{
+background:rgba(0,0,0,.9);
+padding:12px 10%;
+}
+
+.logo{
+font-family:'Cinzel';
+font-size:1.6rem;
+color:var(--accent);
+font-weight:700;
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:var(--text);
+font-size:.95rem;
+position:relative;
+transition:.3s;
+}
+
+nav a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-5px;
+width:0;
+height:2px;
+background:var(--accent);
+transition:.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+/* ====================================
+   HAMBURGER
+==================================== */
+
+.hamburger{
+display:none;
+flex-direction:column;
+gap:5px;
+cursor:pointer;
+}
+
+.hamburger span{
+width:28px;
+height:3px;
+background:white;
+border-radius:4px;
+transition:.4s;
+}
+
+.hamburger.active span:nth-child(1){
+transform:rotate(45deg) translate(6px,6px);
+}
+
+.hamburger.active span:nth-child(2){
+opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+transform:rotate(-45deg) translate(5px,-5px);
+}
+
+/* ====================================
+   HERO SECTION
+==================================== */
+
+.hero{
+height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+position:relative;
+background:
+linear-gradient(rgba(0,0,0,.75),
+rgba(0,0,0,.85)),
+url('images/exhibition-hero.jpg') center/cover;
+}
+
+.hero-content{
+max-width:900px;
+z-index:2;
+}
+
+.hero h1{
+font-family:'Cinzel';
+font-size:4rem;
+margin-bottom:20px;
+line-height:1.2;
+}
+
+.hero p{
+font-size:1.1rem;
+color:var(--muted);
+max-width:700px;
+margin:auto;
+}
+
+.hero-btn{
+display:inline-block;
+margin-top:30px;
+padding:14px 30px;
+background:var(--accent);
+color:#111;
+text-decoration:none;
+font-weight:600;
+border-radius:30px;
+transition:.4s;
+}
+
+.hero-btn:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 30px rgba(212,175,55,.35);
+}
+
+/* ====================================
+   SECTION GLOBAL
+==================================== */
+
+section{
+padding:100px 10%;
+position:relative;
+z-index:2;
+}
+
+.section-title{
+font-family:'Cinzel';
+font-size:2.4rem;
+text-align:center;
+margin-bottom:20px;
+color:var(--accent);
+}
+
+.section-subtitle{
+text-align:center;
+color:var(--muted);
+max-width:700px;
+margin:0 auto 60px;
+line-height:1.8;
+}
+
+/* ====================================
+   FEATURED EXHIBITION
+==================================== */
+
+.featured{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.featured-image{
+height:450px;
+border-radius:20px;
+overflow:hidden;
+}
+
+.featured-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.6s;
+}
+
+.featured-image:hover img{
+transform:scale(1.08);
+}
+
+.featured-content h3{
+font-family:'Cinzel';
+font-size:2rem;
+margin-bottom:20px;
+color:var(--accent);
+}
+
+.featured-content p{
+line-height:1.9;
+color:var(--muted);
+margin-bottom:20px;
+}
+
+.featured-meta{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-top:25px;
+}
+
+.meta-box{
+background:var(--card);
+padding:20px;
+border-radius:12px;
+text-align:center;
+border:1px solid rgba(212,175,55,.1);
+}
+
+.meta-box span{
+display:block;
+font-size:.8rem;
+color:var(--muted);
+margin-bottom:6px;
+}
+
+.meta-box strong{
+color:var(--accent);
+}
+
+.elixir-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+.exhibition-card{
+background:var(--card);
+border-radius:20px;
+overflow:hidden;
+border:1px solid rgba(212,175,55,.1);
+transition:.5s;
+}
+
+.exhibition-card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 40px rgba(212,175,55,.15);
+}
+
+.exhibition-card img{
+width:100%;
+height:250px;
+object-fit:cover;
+transition:.6s;
+}
+
+.exhibition-card:hover img{
+transform:scale(1.08);
+}
+
+.card-content{
+padding:25px;
+}
+
+.card-content h3{
+font-family:'Cinzel';
+color:var(--accent);
+margin-bottom:15px;
+font-size:1.5rem;
+}
+
+.card-content p{
+color:var(--muted);
+line-height:1.8;
+margin-bottom:20px;
+}
+
+.card-meta{
+display:flex;
+justify-content:space-between;
+font-size:.9rem;
+color:var(--accent-light);
+}
+
+/* ====================================
+   FILTERS
+==================================== */
+
+.filters{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:50px;
+}
+
+.filters select{
+padding:12px 18px;
+background:var(--card);
+border:1px solid rgba(212,175,55,.2);
+border-radius:10px;
+color:white;
+outline:none;
+}
+
+/* ====================================
+   EXHIBITION ARCHIVE
+==================================== */
+
+.archive-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.archive-card{
+background:var(--card);
+padding:25px;
+border-radius:15px;
+border-left:4px solid var(--accent);
+transition:.4s;
+}
+
+.archive-card:hover{
+transform:translateY(-5px);
+}
+
+.archive-card h4{
+color:var(--accent);
+margin-bottom:10px;
+}
+
+.archive-card p{
+color:var(--muted);
+line-height:1.7;
+}
+
+/* ====================================
+   GALLERY
+==================================== */
+
+.gallery-grid{
+column-count:3;
+column-gap:20px;
+}
+
+.gallery-item{
+margin-bottom:20px;
+overflow:hidden;
+border-radius:15px;
+position:relative;
+}
+
+.gallery-item img{
+width:100%;
+display:block;
+transition:.7s;
+}
+
+.gallery-item:hover img{
+transform:scale(1.08);
+}
+
+.gallery-overlay{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+padding:20px;
+background:linear-gradient(
+transparent,
+rgba(0,0,0,.9)
+);
+opacity:0;
+transition:.4s;
+}
+
+.gallery-item:hover .gallery-overlay{
+opacity:1;
+}
+
+.gallery-overlay h4{
+color:white;
+margin-bottom:5px;
+}
+
+.gallery-overlay p{
+color:#ccc;
+font-size:.9rem;
+}
+
+/* ====================================
+   TIMELINE
+==================================== */
+
+.timeline{
+max-width:900px;
+margin:auto;
+position:relative;
+}
+
+.timeline::before{
+content:'';
+position:absolute;
+left:50%;
+top:0;
+width:4px;
+height:100%;
+background:var(--accent);
+transform:translateX(-50%);
+}
+
+.timeline-item{
+position:relative;
+width:50%;
+padding:30px;
+}
+
+.timeline-item:nth-child(odd){
+left:0;
+text-align:right;
+}
+
+.timeline-item:nth-child(even){
+left:50%;
+}
+
+.timeline-content{
+background:var(--card);
+padding:25px;
+border-radius:15px;
+border:1px solid rgba(212,175,55,.1);
+}
+
+.timeline-content h4{
+color:var(--accent);
+margin-bottom:10px;
+}
+
+/* ====================================
+   STATISTICS
+==================================== */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.stat{
+background:var(--card);
+padding:30px;
+text-align:center;
+border-radius:15px;
+transition:.4s;
+}
+
+.stat:hover{
+transform:translateY(-5px);
+}
+
+.stat h2{
+font-size:2.5rem;
+color:var(--accent);
+margin-bottom:10px;
+}
+
+.stat p{
+color:var(--muted);
+}
+
+/* ====================================
+   CTA
+==================================== */
+
+.cta{
+text-align:center;
+background:linear-gradient(
+135deg,
+rgba(212,175,55,.08),
+rgba(212,175,55,.02)
+);
+border-radius:20px;
+padding:80px 40px;
+}
+
+.cta h2{
+font-family:'Cinzel';
+font-size:2.4rem;
+margin-bottom:20px;
+}
+
+.cta p{
+max-width:700px;
+margin:auto;
+color:var(--muted);
+line-height:1.8;
+}
+
+.cta-buttons{
+margin-top:30px;
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.btn-outline{
+padding:14px 30px;
+border:1px solid var(--accent);
+border-radius:30px;
+color:var(--accent);
+text-decoration:none;
+transition:.4s;
+}
+
+.btn-outline:hover{
+background:var(--accent);
+color:#111;
+}
+
+/* ====================================
+   FOOTER
+==================================== */
+
+footer{
+padding:60px 10%;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.05);
+}
+
+footer p{
+color:var(--muted);
+}
+/* ====================================
+   RESPONSIVE DESIGN
+==================================== */
+
+/* Large Tablets */
+@media (max-width: 1200px){
+
+.featured{
+grid-template-columns:1fr;
+gap:40px;
+}
+
+.elixir-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.archive-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.stats{
+grid-template-columns:repeat(2,1fr);
+}
+
+.gallery-grid{
+columns:3 250px;
+column-gap:20px;
+}
+
+.hero h1{
+font-size:3rem;
+}
+
+}
+
+/* Tablets */
+@media (max-width: 992px){
+
+section{
+padding:80px 5%;
+}
+
+nav{
+padding:15px 5%;
+}
+
+.hero{
+height:80vh;
+}
+
+.hero h1{
+font-size:2.8rem;
+}
+
+.featured-meta{
+grid-template-columns:1fr;
+}
+
+.hamburger{
+display:flex;
+}
+
+nav ul{
+position:fixed;
+top:0;
+right:-100%;
+width:280px;
+height:100vh;
+background:#111;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:25px;
+transition:.4s;
+z-index:999;
+}
+
+nav ul.active{
+right:0;
+}
+
+.timeline::before{
+left:20px;
+}
+
+.timeline-item,
+.timeline-item:nth-child(odd),
+.timeline-item:nth-child(even){
+width:100%;
+left:0;
+text-align:left;
+padding-left:60px;
+padding-right:10px;
+}
+
+}
+
+/* Mobile */
+@media (max-width: 768px){
+
+.hero h1{
+font-size:2.2rem;
+}
+
+.hero p{
+font-size:.95rem;
+}
+
+.section-title{
+font-size:1.8rem;
+}
+
+.elixir-grid,
+.archive-grid,
+.stats{
+grid-template-columns:1fr;
+}
+
+.gallery-grid{
+column-count:1;
+}
+
+.featured-image{
+height:300px;
+}
+
+.meta-box{
+padding:15px;
+}
+
+.cta{
+padding:50px 20px;
+}
+
+.cta h2{
+font-size:1.8rem;
+}
+
+.cta-buttons{
+flex-direction:column;
+align-items:center;
+}
+
+.hero-btn,
+.btn-outline{
+width:100%;
+max-width:280px;
+text-align:center;
+}
+
+footer{
+padding:40px 20px;
+}
+
+}
+
+/* Small Phones */
+@media (max-width: 480px){
+
+.hero{
+padding:20px;
+}
+
+.hero h1{
+font-size:1.8rem;
+}
+
+.hero p{
+font-size:.9rem;
+}
+
+.logo{
+font-size:1.3rem;
+}
+
+.section-title{
+font-size:1.5rem;
+}
+
+.card-content{
+padding:20px;
+}
+
+.stat h2{
+font-size:2rem;
+}
+
+.featured-content h3{
+font-size:1.5rem;
+}
+
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+<h1>ScAN</h1>
+</div>
+
+<!-- FLOATING SCULPTURES -->
+<div class="floating-sculptures">
+<img src="images/nok-head.png" class="sculpt s1">
+<img src="images/benin-mask.png" class="sculpt s2">
+<img src="images/yoruba-carving.png" class="sculpt s3">
+</div>
+
+<!-- NAVBAR -->
+<nav>
+<div class="logo">ScAN</div>
+
+<div class="hamburger" id="hamburger">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="membership.html">Membership</a></li>
+<li><a href="exhibitions.html">Exhibitions</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="events.html">Events</a></li>
+<li><a href="news.html">News</a></li>
+<li><a href="competition.html">Competition</a></li>
+<li><a href="resources.html">Resources</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<h1>National Sculpture Exhibitions</h1>
+
+<p>
+Documenting creativity, innovation,
+cultural heritage and artistic excellence
+across Nigeria.
+</p>
+
+<a href="#elixir" class="hero-btn">
+Explore Exhibitions
+</a>
+</div>
+</section>
+
+<!-- FEATURED EXHIBITION -->
+<section data-aos="fade-up">
+
+<h2 class="section-title">
+Featured Exhibition
+</h2>
+
+<div class="featured">
+
+<div class="featured-image">
+<img src="images/elixir-featured.jpg">
+</div>
+
+<div class="featured-content">
+
+<h3>ELIXIR III</h3>
+
+<p>
+A landmark exhibition celebrating the
+transformative power of sculpture in
+Nigeria through innovative artistic
+expressions and cultural narratives.
+</p>
+
+<div class="featured-meta">
+
+<div class="meta-box">
+<span>Venue</span>
+<strong>National Museum</strong>
+</div>
+
+<div class="meta-box">
+<span>Year</span>
+<strong>2024</strong>
+</div>
+
+<div class="meta-box">
+<span>Theme</span>
+<strong>Transformation</strong>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ELIXIR SERIES -->
+<section id="elixir" data-aos="fade-up">
+
+<h2 class="section-title">The Elixir Series</h2>
+
+<p class="section-subtitle">
+The Elixir exhibitions represent ScAN's flagship
+national sculpture showcases, bringing together
+artists from across Nigeria.
+</p>
+
+<div class="elixir-grid">
+
+<div class="exhibition-card">
+<img src="images/elixir1.jpg" alt="Elixir I">
+
+<div class="card-content">
+<h3>Elixir I</h3>
+
+<p>
+The inaugural exhibition that introduced
+the Elixir series and celebrated Nigerian
+sculptural excellence.
+</p>
+
+<div class="card-meta">
+<span>National Museum</span>
+<span>2020</span>
+</div>
+</div>
+</div>
+
+<div class="exhibition-card">
+<img src="images/elixir2.jpg" alt="Elixir II">
+
+<div class="card-content">
+<h3>Elixir II</h3>
+
+<p>
+A broader showcase featuring contemporary
+works and emerging voices within the
+Nigerian sculpture community.
+</p>
+
+<div class="card-meta">
+<span>National Museum</span>
+<span>2021</span>
+</div>
+</div>
+</div>
+
+<div class="exhibition-card">
+<img src="images/elixir3.jpg" alt="Elixir III">
+
+<div class="card-content">
+<h3>Elixir III</h3>
+
+<p>
+Exploring innovation, cultural preservation,
+and artistic transformation through sculpture.
+</p>
+
+<div class="card-meta">
+<span>National Museum</span>
+<span>2024</span>
+</div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- EXHIBITION ARCHIVE -->
+<section data-aos="fade-up">
+
+<h2 class="section-title">
+Exhibition Archive
+</h2>
+
+<div class="filters">
+
+<select>
+<option>All Years</option>
+<option>2024</option>
+<option>2023</option>
+<option>2022</option>
+<option>2021</option>
+<option>2020</option>
+</select>
+
+<select>
+<option>All Locations</option>
+<option>Lagos</option>
+<option>Abuja</option>
+<option>Benin City</option>
+<option>Enugu</option>
+</select>
+
+<select>
+<option>All Themes</option>
+<option>Heritage</option>
+<option>Innovation</option>
+<option>Contemporary Sculpture</option>
+<option>Public Art</option>
+</select>
+
+</div>
+
+<div class="archive-grid">
+
+<div class="archive-card">
+<h4>Elixir III</h4>
+<p>
+National Museum, Lagos • 2024
+</p>
+</div>
+
+<div class="archive-card">
+<h4>Elixir II</h4>
+<p>
+National Museum, Lagos • 2021
+</p>
+</div>
+
+<div class="archive-card">
+<h4>Elixir I</h4>
+<p>
+National Museum, Lagos • 2020
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+<section data-aos="fade-up">
+
+<h2 class="section-title">
+Exhibition Gallery
+</h2>
+
+<p class="section-subtitle">
+Highlights from past ScAN exhibitions.
+</p>
+
+<div class="gallery-grid">
+
+<div class="gallery-item">
+<img src="images/gallery1.jpg">
+
+<div class="gallery-overlay">
+<h4>Nok Inspired Sculpture</h4>
+<p>Elixir Exhibition</p>
+</div>
+</div>
+
+<div class="gallery-item">
+<img src="images/gallery2.jpg">
+
+<div class="gallery-overlay">
+<h4>Bronze Masterpiece</h4>
+<p>Featured Work</p>
+</div>
+</div>
+
+<div class="gallery-item">
+<img src="images/gallery3.jpg">
+
+<div class="gallery-overlay">
+<h4>Contemporary Form</h4>
+<p>National Exhibition</p>
+</div>
+</div>
+
+<div class="gallery-item">
+<img src="images/gallery4.jpg">
+
+<div class="gallery-overlay">
+<h4>Cultural Heritage</h4>
+<p>ScAN Collection</p>
+</div>
+</div>
+
+<div class="gallery-item">
+<img src="images/gallery5.jpg">
+
+<div class="gallery-overlay">
+<h4>Public Sculpture</h4>
+<p>Exhibition Highlight</p>
+</div>
+</div>
+
+<div class="gallery-item">
+<img src="images/gallery6.jpg">
+
+<div class="gallery-overlay">
+<h4>Wood Carving</h4>
+<p>Artist Showcase</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- TIMELINE -->
+<section data-aos="fade-up">
+
+<h2 class="section-title">
+Exhibition Timeline
+</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="timeline-content">
+<h4>2020</h4>
+<p>Elixir I launched the national exhibition series.</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+<h4>2021</h4>
+<p>Elixir II expanded participation and visibility.</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+<h4>2024</h4>
+<p>Elixir III celebrated innovation and transformation.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- STATISTICS -->
+<section data-aos="fade-up">
+
+<h2 class="section-title">
+Exhibition Impact
+</h2>
+
+<div class="stats">
+
+<div class="stat">
+<h2 class="counter" data-target="3">0</h2>
+<p>Major Exhibitions</p>
+</div>
+
+<div class="stat">
+<h2 class="counter" data-target="100">0</h2>
+<p>Participating Artists</p>
+</div>
+
+<div class="stat">
+<h2 class="counter" data-target="500">0</h2>
+<p>Artworks Displayed</p>
+</div>
+
+<div class="stat">
+<h2 class="counter" data-target="10000">0</h2>
+<p>Visitors Reached</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+<section data-aos="zoom-in">
+
+<div class="cta">
+
+<h2>
+Participate in Future Exhibitions
+</h2>
+
+<p>
+Join Nigeria's leading network of sculptors,
+showcase your work, and contribute to the
+future of Nigerian sculpture.
+</p>
+
+<div class="cta-buttons">
+
+<a href="membership.html" class="hero-btn">
+Become a Member
+</a>
+
+<a href="contact.html" class="btn-outline">
+Submit Artwork
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+<p>
+© 2026 ScAN - Sculptors Association of Nigeria.
+All Rights Reserved.
+</p>
+
+</footer>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+
+AOS.init({
+duration:1000,
+once:true
+});
+
+/* Loader */
+window.addEventListener("load",()=>{
+
+const loader=document.getElementById("loader");
+
+loader.style.opacity="0";
+
+setTimeout(()=>{
+loader.style.display="none";
+},500);
+
+});
+
+/* Navbar Scroll */
+window.addEventListener("scroll",()=>{
+
+const nav=document.querySelector("nav");
+
+if(window.scrollY > 50){
+nav.classList.add("scrolled");
+}else{
+nav.classList.remove("scrolled");
+}
+
+});
+
+/* Mobile Menu */
+const hamburger=document.getElementById("hamburger");
+const menu=document.querySelector("nav ul");
+
+hamburger.addEventListener("click",()=>{
+
+hamburger.classList.toggle("active");
+menu.classList.toggle("active");
+
+});
+
+/* Counter Animation */
+const counters=document.querySelectorAll(".counter");
+
+counters.forEach(counter=>{
+
+const updateCounter=()=>{
+
+const target=+counter.getAttribute("data-target");
+const count=+counter.innerText;
+
+const increment=target/100;
+
+if(count<target){
+
+counter.innerText=Math.ceil(count+increment);
+
+setTimeout(updateCounter,20);
+
+}else{
+
+counter.innerText=target.toLocaleString();
+
+}
+
+};
+
+updateCounter();
+
+});
+
+</script>
+
+</body>
+</html>
